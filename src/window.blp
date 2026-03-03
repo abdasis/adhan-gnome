@@ -1,0 +1,18 @@
+using Gtk 4.0;
+using Adw 1;
+
+template $AdhanWindow: Adw.ApplicationWindow {
+  default-width: 600;
+  default-height: 400;
+  title: "Adhan";
+
+  content: Adw.ToolbarView {
+    [top]
+    Adw.HeaderBar {}
+
+    content: Gtk.Label {
+      label: "Welcome to Adhan";
+      styles ["title-1"]
+    };
+  };
+}

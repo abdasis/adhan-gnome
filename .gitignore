@@ -1,0 +1,4 @@
+builddir/
+.cache/
+*.swp
+*.o

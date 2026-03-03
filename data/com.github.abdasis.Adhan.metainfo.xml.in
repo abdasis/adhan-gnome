@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>com.github.abdasis.Adhan</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+
+  <name>Adhan</name>
+  <summary>Prayer time application</summary>
+
+  <description>
+    <p>Adhan is a prayer time application for GNOME.</p>
+  </description>
+
+  <launchable type="desktop-id">com.github.abdasis.Adhan.desktop</launchable>
+
+  <url type="homepage">https://github.com/abdasis/adhan</url>
+
+  <releases>
+    <release version="0.1.0" date="2026-03-03">
+      <description>
+        <p>Initial release.</p>
+      </description>
+    </release>
+  </releases>
+</component>

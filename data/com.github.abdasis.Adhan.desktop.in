@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=Adhan
+Comment=Prayer time application
+Exec=adhan
+Icon=com.github.abdasis.Adhan
+Terminal=false
+Type=Application
+Categories=Utility;
+StartupNotify=true
