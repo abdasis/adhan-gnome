@@ -1,0 +1,365 @@
+using Gtk 4.0;
+using Adw 1;
+
+template $AdhanWindow: Adw.ApplicationWindow {
+  default-width: 420;
+  default-height: 760;
+  title: "Adhan";
+
+  content: Adw.ToolbarView {
+    [top]
+    Adw.HeaderBar {
+      styles ["flat"]
+
+      [end]
+      Gtk.Button btn_preferences {
+        icon-name: "emblem-system-symbolic";
+        tooltip-text: "Pengaturan";
+        styles ["flat"]
+      }
+    }
+
+    content: Gtk.ScrolledWindow {
+      hscrollbar-policy: never;
+
+      child: Gtk.Box {
+        orientation: vertical;
+        spacing: 16;
+        margin-start: 16;
+        margin-end: 16;
+        margin-bottom: 24;
+
+        /* ==============================
+         * SECTION 1: Banner Card
+         * ============================== */
+        Gtk.Overlay {
+          styles ["banner-card"]
+
+          child: Gtk.Picture banner_picture {
+            file: "resource:///com/github/abdasis/Adhan/images/magrib-bg.png";
+            content-fit: cover;
+            height-request: 200;
+          };
+
+          [overlay]
+          Gtk.Box {
+            orientation: vertical;
+            valign: end;
+            halign: start;
+            margin-start: 20;
+            margin-bottom: 20;
+            margin-end: 20;
+            spacing: 4;
+
+            Gtk.Label banner_prayer_name {
+              label: "...";
+              halign: start;
+              styles ["banner-prayer-name"]
+            }
+
+            Gtk.Label banner_prayer_time {
+              label: "--:--";
+              halign: start;
+              styles ["banner-prayer-time"]
+            }
+
+            Gtk.Label banner_countdown {
+              label: "Menghitung...";
+              halign: start;
+              styles ["banner-countdown"]
+            }
+          }
+
+          [overlay]
+          Gtk.Box {
+            orientation: vertical;
+            valign: start;
+            halign: start;
+            margin-start: 20;
+            margin-top: 12;
+            spacing: 2;
+
+            Gtk.Label banner_date {
+              label: "";
+              halign: start;
+              styles ["banner-date"]
+            }
+
+            Gtk.Label banner_location {
+              label: "";
+              halign: start;
+              styles ["banner-location"]
+            }
+          }
+        }
+
+        /* ==============================
+         * SECTION 2: Jadwal Shalat
+         * ============================== */
+        Gtk.Label {
+          label: "Jadwal Shalat Hari Ini";
+          halign: start;
+          margin-top: 8;
+          styles ["schedule-title"]
+        }
+
+        Gtk.ListBox {
+          selection-mode: none;
+          styles ["prayer-list", "boxed-list"]
+
+          Gtk.ListBoxRow row_fajr {
+            child: Gtk.Box {
+              orientation: horizontal;
+              spacing: 12;
+              margin-start: 16;
+              margin-end: 16;
+              margin-top: 14;
+              margin-bottom: 14;
+
+              Gtk.Image {
+                icon-name: "weather-clear-night-symbolic";
+                pixel-size: 24;
+                styles ["prayer-icon", "prayer-icon-subuh"]
+              }
+
+              Gtk.Box {
+                orientation: vertical;
+                hexpand: true;
+                valign: center;
+                spacing: 2;
+
+                Gtk.Label label_fajr_name {
+                  label: "Subuh";
+                  halign: start;
+                  styles ["prayer-name"]
+                }
+
+                Gtk.Label {
+                  label: "Fajar terbit";
+                  halign: start;
+                  styles ["prayer-desc"]
+                }
+              }
+
+              Gtk.Label label_fajr_time {
+                label: "--:--";
+                valign: center;
+                styles ["prayer-time"]
+              }
+            };
+          }
+
+          Gtk.ListBoxRow row_sunrise {
+            child: Gtk.Box {
+              orientation: horizontal;
+              spacing: 12;
+              margin-start: 16;
+              margin-end: 16;
+              margin-top: 14;
+              margin-bottom: 14;
+
+              Gtk.Image {
+                icon-name: "weather-clear-symbolic";
+                pixel-size: 24;
+                styles ["prayer-icon", "prayer-icon-terbit"]
+              }
+
+              Gtk.Box {
+                orientation: vertical;
+                hexpand: true;
+                valign: center;
+                spacing: 2;
+
+                Gtk.Label label_sunrise_name {
+                  label: "Terbit";
+                  halign: start;
+                  styles ["prayer-name"]
+                }
+
+                Gtk.Label {
+                  label: "Matahari terbit";
+                  halign: start;
+                  styles ["prayer-desc"]
+                }
+              }
+
+              Gtk.Label label_sunrise_time {
+                label: "--:--";
+                valign: center;
+                styles ["prayer-time"]
+              }
+            };
+          }
+
+          Gtk.ListBoxRow row_dhuhr {
+            child: Gtk.Box {
+              orientation: horizontal;
+              spacing: 12;
+              margin-start: 16;
+              margin-end: 16;
+              margin-top: 14;
+              margin-bottom: 14;
+
+              Gtk.Image {
+                icon-name: "display-brightness-symbolic";
+                pixel-size: 24;
+                styles ["prayer-icon", "prayer-icon-dzuhur"]
+              }
+
+              Gtk.Box {
+                orientation: vertical;
+                hexpand: true;
+                valign: center;
+                spacing: 2;
+
+                Gtk.Label label_dhuhr_name {
+                  label: "Dzuhur";
+                  halign: start;
+                  styles ["prayer-name"]
+                }
+
+                Gtk.Label {
+                  label: "Tengah hari";
+                  halign: start;
+                  styles ["prayer-desc"]
+                }
+              }
+
+              Gtk.Label label_dhuhr_time {
+                label: "--:--";
+                valign: center;
+                styles ["prayer-time"]
+              }
+            };
+          }
+
+          Gtk.ListBoxRow row_asr {
+            child: Gtk.Box {
+              orientation: horizontal;
+              spacing: 12;
+              margin-start: 16;
+              margin-end: 16;
+              margin-top: 14;
+              margin-bottom: 14;
+
+              Gtk.Image {
+                icon-name: "weather-overcast-symbolic";
+                pixel-size: 24;
+                styles ["prayer-icon", "prayer-icon-ashar"]
+              }
+
+              Gtk.Box {
+                orientation: vertical;
+                hexpand: true;
+                valign: center;
+                spacing: 2;
+
+                Gtk.Label label_asr_name {
+                  label: "Ashar";
+                  halign: start;
+                  styles ["prayer-name"]
+                }
+
+                Gtk.Label {
+                  label: "Petang hari";
+                  halign: start;
+                  styles ["prayer-desc"]
+                }
+              }
+
+              Gtk.Label label_asr_time {
+                label: "--:--";
+                valign: center;
+                styles ["prayer-time"]
+              }
+            };
+          }
+
+          Gtk.ListBoxRow row_maghrib {
+            child: Gtk.Box {
+              orientation: horizontal;
+              spacing: 12;
+              margin-start: 16;
+              margin-end: 16;
+              margin-top: 14;
+              margin-bottom: 14;
+
+              Gtk.Image {
+                icon-name: "weather-clear-night-symbolic";
+                pixel-size: 24;
+                styles ["prayer-icon", "prayer-icon-magrib"]
+              }
+
+              Gtk.Box {
+                orientation: vertical;
+                hexpand: true;
+                valign: center;
+                spacing: 2;
+
+                Gtk.Label label_maghrib_name {
+                  label: "Magrib";
+                  halign: start;
+                  styles ["prayer-name"]
+                }
+
+                Gtk.Label {
+                  label: "Matahari terbenam";
+                  halign: start;
+                  styles ["prayer-desc"]
+                }
+              }
+
+              Gtk.Label label_maghrib_time {
+                label: "--:--";
+                valign: center;
+                styles ["prayer-time"]
+              }
+            };
+          }
+
+          Gtk.ListBoxRow row_isha {
+            child: Gtk.Box {
+              orientation: horizontal;
+              spacing: 12;
+              margin-start: 16;
+              margin-end: 16;
+              margin-top: 14;
+              margin-bottom: 14;
+
+              Gtk.Image {
+                icon-name: "weather-clear-night-symbolic";
+                pixel-size: 24;
+                styles ["prayer-icon", "prayer-icon-isya"]
+              }
+
+              Gtk.Box {
+                orientation: vertical;
+                hexpand: true;
+                valign: center;
+                spacing: 2;
+
+                Gtk.Label label_isha_name {
+                  label: "Isya";
+                  halign: start;
+                  styles ["prayer-name"]
+                }
+
+                Gtk.Label {
+                  label: "Malam hari";
+                  halign: start;
+                  styles ["prayer-desc"]
+                }
+              }
+
+              Gtk.Label label_isha_time {
+                label: "--:--";
+                valign: center;
+                styles ["prayer-time"]
+              }
+            };
+          }
+        }
+      };
+    };
+  };
+}

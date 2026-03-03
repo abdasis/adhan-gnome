@@ -1,0 +1,178 @@
+/* ===========================================
+ * Adhan — Soft UI 2.0 Stylesheet
+ * =========================================== */
+
+/* --- Base Window --- */
+window.background {
+  background-color: #f0f2eb;
+}
+
+/* --- Banner Card --- */
+.banner-card {
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.banner-card picture {
+  min-height: 200px;
+}
+
+/* Banner overlay text */
+.banner-prayer-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.9);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+}
+
+.banner-prayer-time {
+  font-size: 42px;
+  font-weight: 800;
+  color: #ffffff;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  letter-spacing: 2px;
+}
+
+.banner-countdown {
+  font-size: 12px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.8);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+.banner-date {
+  font-size: 12px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.95);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+.banner-location {
+  font-size: 11px;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.75);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+/* --- Schedule Title --- */
+.schedule-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: #3d4a3e;
+}
+
+/* --- Prayer List Card --- */
+.prayer-list {
+  border-radius: 18px;
+  background-color: #f7f8f4;
+  box-shadow:
+    5px 5px 14px rgba(0, 0, 0, 0.06),
+    -3px -3px 10px rgba(255, 255, 255, 0.8);
+}
+
+.prayer-list row {
+  border-radius: 14px;
+  margin: 4px 6px;
+  padding: 0;
+  background: transparent;
+  transition: background-color 200ms ease;
+}
+
+.prayer-list row:hover {
+  background-color: rgba(120, 150, 120, 0.06);
+}
+
+/* --- Prayer Item --- */
+.prayer-icon {
+  color: #8a9a8c;
+}
+
+.prayer-icon-subuh {
+  color: #7b8ec8;
+}
+
+.prayer-icon-terbit {
+  color: #e8a84c;
+}
+
+.prayer-icon-dzuhur {
+  color: #d4943a;
+}
+
+.prayer-icon-ashar {
+  color: #c47d3a;
+}
+
+.prayer-icon-magrib {
+  color: #c75b5b;
+}
+
+.prayer-icon-isya {
+  color: #6b6ea8;
+}
+
+.prayer-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: #3d4a3e;
+}
+
+.prayer-name-active {
+  color: #2d6a4f;
+}
+
+.prayer-desc {
+  font-size: 11px;
+  font-weight: 400;
+  color: #8a9a8c;
+}
+
+.prayer-time {
+  font-size: 18px;
+  font-weight: 700;
+  color: #4a5a4c;
+  font-feature-settings: "tnum";
+}
+
+.prayer-time-active {
+  color: #2d6a4f;
+}
+
+/* --- City Search Results --- */
+.city-search-results {
+  border-radius: 14px;
+  background-color: #f7f8f4;
+  box-shadow:
+    4px 4px 10px rgba(0, 0, 0, 0.04),
+    -2px -2px 8px rgba(255, 255, 255, 0.6);
+}
+
+.city-search-results row {
+  border-radius: 10px;
+  margin: 2px 4px;
+  transition: background-color 200ms ease;
+}
+
+.city-search-results row:hover {
+  background-color: rgba(120, 150, 120, 0.08);
+}
+
+.city-search-icon {
+  color: #8a9a8c;
+}
+
+.city-search-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: #3d4a3e;
+}
+
+.city-search-country {
+  font-size: 11px;
+  font-weight: 400;
+  color: #8a9a8c;
+}
+
+.city-search-arrow {
+  color: #b0bab2;
+}

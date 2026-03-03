@@ -1,0 +1,68 @@
+using Gtk 4.0;
+using Adw 1;
+
+template $AdhanPreferences: Adw.PreferencesDialog {
+  title: "Pengaturan";
+  content-width: 400;
+  content-height: 560;
+
+  Adw.PreferencesPage {
+
+    Adw.PreferencesGroup {
+      title: "Metode Kalkulasi";
+
+      Adw.ComboRow combo_method {
+        title: "Metode";
+        subtitle: "Metode perhitungan waktu shalat";
+
+        model: Gtk.StringList {
+          strings [
+            "Muslim World League",
+            "Egyptian",
+            "Karachi",
+            "Umm Al-Qura",
+            "Gulf",
+            "Moon Sighting Committee",
+            "ISNA (North America)",
+            "Kuwait",
+            "Qatar",
+            "Kemenag RI",
+          ]
+        };
+      }
+    }
+
+    Adw.PreferencesGroup {
+      title: "Lokasi";
+
+      Adw.ActionRow row_current_city {
+        title: "Kota saat ini";
+        subtitle: "Jakarta, Indonesia";
+
+        [suffix]
+        Gtk.Image {
+          icon-name: "emblem-ok-symbolic";
+          valign: center;
+          styles ["success"]
+        }
+      }
+
+      Gtk.SearchEntry search_entry {
+        placeholder-text: "Cari kota...";
+        margin-top: 8;
+      }
+
+      Gtk.ScrolledWindow {
+        min-content-height: 0;
+        max-content-height: 250;
+        vscrollbar-policy: automatic;
+        hscrollbar-policy: never;
+
+        child: Gtk.ListBox city_listbox {
+          selection-mode: none;
+          styles ["city-search-results", "boxed-list"]
+        };
+      }
+    }
+  }
+}

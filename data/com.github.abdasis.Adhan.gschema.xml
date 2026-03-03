@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist gettext-domain="adhan">
+  <schema id="com.github.abdasis.Adhan" path="/com/github/abdasis/Adhan/">
+    <key name="city-id" type="i">
+      <default>1</default>
+      <summary>Selected city ID</summary>
+    </key>
+    <key name="city-name" type="s">
+      <default>'Jakarta'</default>
+      <summary>Selected city name</summary>
+    </key>
+    <key name="country-name" type="s">
+      <default>'Indonesia'</default>
+      <summary>Selected country name</summary>
+    </key>
+    <key name="latitude" type="d">
+      <default>-6.2088</default>
+      <summary>City latitude</summary>
+    </key>
+    <key name="longitude" type="d">
+      <default>106.8456</default>
+      <summary>City longitude</summary>
+    </key>
+    <key name="calculation-method" type="i">
+      <default>9</default>
+      <summary>Prayer calculation method</summary>
+      <description>0=MWL, 1=Egyptian, 2=Karachi, 3=UmmAlQura, 4=Gulf, 5=MoonSighting, 6=NorthAmerica, 7=Kuwait, 8=Qatar, 9=Kemenag</description>
+    </key>
+  </schema>
+</schemalist>

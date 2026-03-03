@@ -22,11 +22,26 @@ adhan_application_activate(GApplication *app)
 }
 
 static void
+adhan_application_startup(GApplication *app)
+{
+  G_APPLICATION_CLASS(adhan_application_parent_class)->startup(app);
+
+  GtkCssProvider *css_provider = gtk_css_provider_new();
+  gtk_css_provider_load_from_resource(css_provider,
+    "/com/github/abdasis/Adhan/style.css");
+  gtk_style_context_add_provider_for_display(
+    gdk_display_get_default(),
+    GTK_STYLE_PROVIDER(css_provider),
+    GTK_STYLE_PROVIDER_PRIORITY_APPLICATION);
+}
+
+static void
 adhan_application_class_init(AdhanApplicationClass *klass)
 {
   GApplicationClass *app_class = G_APPLICATION_CLASS(klass);
 
   app_class->activate = adhan_application_activate;
+  app_class->startup = adhan_application_startup;
 }
 
 static void

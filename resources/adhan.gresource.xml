@@ -2,5 +2,12 @@
 <gresources>
   <gresource prefix="/com/github/abdasis/Adhan">
     <file preprocess="xml-stripblanks">window.ui</file>
+    <file preprocess="xml-stripblanks">preferences.ui</file>
+    <file alias="style.css">../resources/style.css</file>
+    <file alias="images/magrib-bg.png">../resources/images/magrib-bg.png</file>
+    <file alias="images/subuh-bg.png">../resources/images/subuh-bg.png</file>
+    <file alias="images/dzuhur-bg.png">../resources/images/dzuhur-bg.png</file>
+    <file alias="images/ashar-bg.png">../resources/images/ashar-bg.png</file>
+    <file alias="images/isya-bg.png">../resources/images/isya-bg.png</file>
   </gresource>
 </gresources>
